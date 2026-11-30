@@ -8,7 +8,7 @@
 Additions for AstLinux 1.5.16:
 =============================
 
-Released @TBD@
+Released 2026-11-30
 
 ** System
 
