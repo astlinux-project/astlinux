@@ -14,9 +14,21 @@ Released @TBD@
 
 -- Linux Kernel 5.10.276-cip81, security and bug fixes.
 
+-- expat, version bump to 2.11.0, security fixes: CVE-2026-124317, CVE-2026-128241, CVE-2026-134703
+
+-- kmod, version bump to 34.4
+
+-- libpcap, version bump to 1.11.1
+
+-- libsrtp, version bump to 2.8.3
+
+-- screen, version bump to 5.0.3
+
+-- sqlite, version bump to 3.55.0
+
 ** Networking
 
--- (no change)
+-- fping, version bump to 5.6
 
 ** Asterisk
 
