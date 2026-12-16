@@ -21,6 +21,9 @@ Usage: phoneprov-build [options...] template mac_addr extension[/CID_Name][;ext2
 Options:
   -f, --force-overwrite   Overwrite existing files
   -h, --help              Show this help text
+  -r, --remove            Remove the phone provisioning file of the given template/MAC/extension.
+                          If the template defines a [phoneprov-remove] context, the file is
+                          overwritten ("nulled") with that content instead of being deleted.
   -i, --if-name           Interface Name: INTIF, INT2IF, INT3IF, INT4IF, EXTIF, ethN, brN
                                           Defaults to config variable PHONEPROV_GW_IF
 '
@@ -239,8 +242,8 @@ sql_add()
 }
 
 ARGS="$(getopt --name phoneprov-build \
-               --long force-overwrite,help,if-name: \
-               --options fhi: \
+               --long force-overwrite,help,if-name:,remove \
+               --options fhi:r \
                -- "$@")"
 if [ $? -ne 0 ]; then
   usage
@@ -248,12 +251,14 @@ fi
 eval set -- $ARGS
 
 force_overwrite=0
+remove=0
 if_name="${PHONEPROV_GW_IF:-INTIF}"
 while [ $# -gt 0 ]; do
   case "$1" in
     -f|--force-overwrite)  force_overwrite=1 ;;
     -h|--help)             usage ;;
     -i|--if-name)          if_name="$2"; shift ;;
+    -r|--remove)           remove=1 ;;
     --) shift; break ;;
   esac
   shift
@@ -316,7 +321,8 @@ if [ -n "$PHONEPROV_GW_IP" ]; then
   sip_server_ipv4="$PHONEPROV_GW_IP"
 fi
 
-if [ -z "$sip_server_ipv4" ]; then
+# The SIP server address is not needed to remove a provisioning file
+if [ -z "$sip_server_ipv4" -a $remove -eq 0 ]; then
   echo "phoneprov-build: Invalid Interface: $sip_server_if" >&2
   exit 1
 fi
@@ -432,6 +438,34 @@ if [ -z "$sip_driver" ]; then
   sip_driver="sip"
 else
   sip_driver="$(echo "$sip_driver" | tr '[:upper:]' '[:lower:]')"
+fi
+
+# Remove (or "null") the phone provisioning file
+if [ $remove -eq 1 ]; then
+  case $ext in
+    init|init-dialplan|init-sip)
+      echo "phoneprov-build: --remove is not valid with \"$ext\"." >&2
+      exit 1
+      ;;
+  esac
+  if ! is_context "phoneprov" "$TEMPLATE_DIR/$template.conf"; then
+    # Template does not generate a provisioning file, nothing to do
+    exit 0
+  fi
+  if [ -z "$prov_path" -o -z "$prov_file" ]; then
+    echo "phoneprov-build: Unable to determine the provisioning file." >&2
+    exit 1
+  fi
+  if is_context "phoneprov-remove" "$TEMPLATE_DIR/$template.conf"; then
+    if [ ! -d "$prov_path" ]; then
+      mkdir -p "$prov_path"
+    fi
+    extract_context "phoneprov-remove" "$TEMPLATE_DIR/$template.conf" | \
+      merge_variables | merge_indexed_variables > "$prov_path/$prov_file"
+  elif [ -f "$prov_path/$prov_file" ]; then
+    rm -f "$prov_path/$prov_file"
+  fi
+  exit 0
 fi
 
 # Special case to initialize dialplan and sip output files
