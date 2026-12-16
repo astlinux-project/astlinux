@@ -13,6 +13,7 @@
 // 07-30-2018, Display PHONEPROV_GW_IP from user.conf
 // 01-19-2021, Add a lockfile for "Generate Files"
 // 05-04-2025, Add Status Admin Link HTTPS option
+// 12-15-2026, Remove the provisioning file when a phone is deleted
 //
 // System location of /mnt/kd/rc.conf.d directory
 $PHONEPROVCONFDIR = '/mnt/kd/rc.conf.d';
@@ -348,9 +349,41 @@ function phoneprovDBtoDATA($db) {
   return($data);
 }
 
+// Function: removePHONEPROVfile
+//
+function removePHONEPROVfile($data, $key) {
+
+  $cmd = '/usr/sbin/phoneprov-build';
+  if (! is_file($cmd)) {
+    return(FALSE);
+  }
+  if (($n = arrayCount($data)) > 0) {
+    for ($i = 0; $i < $n; $i++) {
+      if ($data[$i]['mac'] === $key) {
+        $ext_cid = expandPHONEPROVext($data[$i]);
+        if ($data[$i]['template'] === '' || $ext_cid === '') {
+          return(FALSE);
+        }
+        $cmd .= ' --remove '.escapeshellarg($data[$i]['template']).' '.escapeshellarg($key);
+        $cmd .= ' '.escapeshellarg($ext_cid).' '.escapeshellarg($data[$i]['password']);
+        if ($data[$i]['account'] !== '') {
+          $cmd .= ' '.escapeshellarg($data[$i]['account']);
+        }
+        shell($cmd.' >/dev/null 2>/dev/null', $status);
+        return($status == 0);
+      }
+    }
+  }
+  return(FALSE);
+}
+
 // Function: delPHONEPROVmac
 //
-function delPHONEPROVmac($family, $key) {
+function delPHONEPROVmac($family, $key, $data) {
+
+  // Remove the generated provisioning file (e.g. on the TFTP/HTTP server)
+  // while the phone's template and extension are still known
+  removePHONEPROVfile($data, $key);
 
   $err = delAstDB($family, $key);
 
@@ -630,7 +663,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif (isset($_POST['submit_delete'])) {
     $delete = $_POST['delete'];
     for ($i = 0; $i < arrayCount($delete); $i++) {
-      $result = delPHONEPROVmac($family, $delete[$i]);
+      $result = delPHONEPROVmac($family, $delete[$i], $data);
     }
   } elseif (isset($_POST['submit_import'])) {
     $result = importPHONEPROVfiles($family);

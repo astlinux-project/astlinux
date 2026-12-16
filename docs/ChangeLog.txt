@@ -44,7 +44,12 @@ Released @TBD@
 
 ** Web Interface
 
--- (no change)
+-- Phone Provisioning tab, deleting a phone now also removes its generated provisioning file.
+   If the template defines a [phoneprov-remove] context, the file is overwritten ("nulled") with
+   that content instead, so the phone picks up a configuration with disabled/empty SIP accounts.
+
+-- phoneprov-tools, phoneprov-build: new -r, --remove option to remove (or "null") the provisioning
+   file of a phone. Add an example [phoneprov-remove] context to the gxp1400 template.
 
 
 Additions for AstLinux 1.5.16:
