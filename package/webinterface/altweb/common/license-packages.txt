@@ -9,7 +9,7 @@ ex-vi~Copyright (c) 2001-2002 Caldera International Inc. All rights reserved.
 RUNNIX~Copyright (c) 2006-2026 AstLinux Project, Kristian Kielhofner.
 libSRTP~Copyright (c) 2001-2026 Cisco Systems, Inc. All rights reserved.
 iLBC CODEC~Copyright (c) 2011 The WebRTC project authors. All rights reserved.
-Web Interface~Copyright (c) 2008-2026 Lonnie Abelbeck.
+Web Interface~Copyright (c) 2008-2027 Lonnie Abelbeck.
 shellinabox~Copyright (c) 2008-2025 Markus Gutschke, Luka Krajger.
 Asterisk~Copyright (c) 1999-2026 Sangoma US Inc.
 DAHDI~Copyright (c) 2001-2022 Sangoma US Inc.
@@ -47,7 +47,7 @@ NUT~Copyright (c) 1999-2025  Russell Kroll, Arnaud Quette, et al.
 iftop~Copyright (c) 2002-2020 Paul Warren, Chris Lightfoot, et al.
 dnscrypt-proxy~Copyright (c) 2011-2017 Frank Denis.
 libsodium~Copyright (c) 2013-2026 Frank Denis.
-phoneprov-tools~Copyright (c) 2015-2021 Lonnie Abelbeck and Michael Keuter.
+phoneprov-tools~Copyright (c) 2015-2026 Lonnie Abelbeck and Michael Keuter.
 smartmontools~Copyright (c) 2002-2025 Bruce Allen, Christian Franke, et al.
 Monit~Copyright (c) 2001-2026 Tildeslash. All rights reserved.
 sqlite~Copyright (c) 1995-2026 SQLite Consortium.
