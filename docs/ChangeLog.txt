@@ -22,6 +22,8 @@ Released @TBD@
 
 -- libsrtp, version bump to 2.8.3
 
+-- php, version 7.2.34, add security fixes: CVE-2026-126714, CVE-2026-128064, CVE-2026-128988, CVE-2026-129289
+
 -- screen, version bump to 5.0.3
 
 -- sqlite, version bump to 3.55.0
