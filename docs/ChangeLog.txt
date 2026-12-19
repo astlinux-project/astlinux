@@ -32,6 +32,10 @@ Released @TBD@
 
 ** Networking
 
+-- OpenSSL, version 1.1.1w, security fixes: CVE-2026-63072, CVE-2026-84782
+
+-- OpenVPN, version 2.4.12, security fix: CVE-2026-142094
+
 -- fping, version bump to 5.6
 
 ** Asterisk
