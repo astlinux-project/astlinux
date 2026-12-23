@@ -28,6 +28,8 @@ Released @TBD@
 
 -- sqlite, version bump to 3.55.0
 
+-- system-vendor, update system-vendor.ids
+
 -- ca-certificates, update trusted root certificates 2026-12-03
 
 ** Networking
